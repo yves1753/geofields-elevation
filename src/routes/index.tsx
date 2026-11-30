@@ -434,7 +434,7 @@ function SafetySection() {
       <div className="container-x grid lg:grid-cols-2 gap-16 items-center">
         <Reveal>
           <span className="eyebrow !text-2xl">
-            <span className="h-[1px] w-12 bg-primary" /> HSE
+            <span className="h-[1px] w-12 bg-primary" /> HSET
           </span>
           <h2 className="mt-5 text-4xl md:text-5xl leading-tight">
             Zero harm is not a target. It is a standard.

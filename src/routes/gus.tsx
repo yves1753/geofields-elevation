@@ -40,7 +40,7 @@ const services = [
 
 
 const reasons = [
-  "Manufacturing of underground ground support wire mesh.",
+  "Manufacturing of specialized galvanized underground ground support wire mesh.",
   "Supply of rock bolts, cable bolts, and associated accessories.",
   "Supply of ground support installation tools and equipment.",
   "Procurement and distribution of underground mining consumables.",
