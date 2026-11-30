@@ -3,6 +3,7 @@ import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { HiOutlineArrowRight, HiOutlineCheck } from "react-icons/hi";
 import { images } from "@/lib/image-assets";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import { breadcrumbSchema, pageHead, serviceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/gus")({
@@ -34,6 +35,7 @@ const services = [
   "Mine Development",
   "Underground Equipment Supply",
   "Skilled Workforce Deployment",
+  "Wire Mesh Installation",
 ];
 
 
@@ -110,7 +112,15 @@ function GusPage() {
               </h2>
             </div>
           </Reveal>
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="relative mt-10 overflow-hidden rounded-xl">
+            <OptimizedImage
+              asset={images.gusUnderground}
+              alt="Underground drive with installed wire mesh, support equipment and a Geofields crew member"
+              className="w-full aspect-[16/10] object-cover object-center"
+              sizes="(min-width: 1280px) 1264px, 100vw"
+            />
+          </div>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {services.map((s, i) => (
               <Reveal key={s} delay={i * 0.03}>
                 <div className="flex items-center gap-4 bg-background p-6 border border-border">

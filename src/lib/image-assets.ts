@@ -15,6 +15,7 @@ export const images = {
   exploration: asset("exploration", 1920, 1280, [480, 768, 1280, 1920]),
   underground: asset("underground", 1280, 960, [480, 768, 1280]),
   gusHero: asset("gus-hero", 499, 233, [480, 499]),
+  gusUnderground: asset("gus-underground", 1024, 773, [480, 768, 1024]),
   supplies: asset("supplies", 1280, 960, [480, 768, 1280]),
   wireMesh: asset("wire-mesh", 1280, 960, [480, 768, 1280]),
   wireMeshManufacturing: asset("wire-mesh-manufacturing", 264, 324, [264, 480, 768]),

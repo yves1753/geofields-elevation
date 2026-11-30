@@ -512,9 +512,9 @@ function Testimonials() {
   const items = [
     {
       quote:
-        "Geofields delivered on time, on budget and with an exceptional safety record. A true engineering partner.",
-      author: "Operations Director",
-      company: "Leading Gold Producer",
+        "Local manufacturing of mining equipment and supplies is a vital step toward increasing Tanzanian participation in the mining value chain and positioning Tanzania as a manufacturing hub for Africa.",
+      author: "Minister of Minerals",
+      company: "Hon. Anthony Mavunde",
     },
     {
       quote:

@@ -103,7 +103,8 @@ function AboutPage() {
               service provider company for the exploration and mining industry. Geofields is
               Tanzania's leading exploration and mining service company, with an integrated and
               comprehensive service portfolio of drilling services, ground exploration survey works,
-              exploration and mining equipment supply, and mining ventures.
+              exploration and mining equipment supply, mining ventures and underground support
+              solutions.
             </p>
             <p className="mt-4 text-muted-foreground leading-relaxed">
               With more than 50 years of combined local and international experience from the team of

@@ -38,7 +38,12 @@ const divisions = [
     title: "Mining Services",
     description:
       "Geofields Tanzania Limited provides reliable mining support services designed to improve operational efficiency, resource development and safe project execution throughout the mining lifecycle.",
-    capabilities: ["Production Drilling", "Grade Control Drilling"],
+    capabilities: [
+      "Contract Mining",
+      "Underground Mining",
+      "Underground Support",
+      "Specialized Galvanized Wire Mesh Production",
+    ],
   },
 ];
 

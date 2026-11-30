@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Expand, MapPin, X } from "lucide-react";
+import { ChevronDown, Expand, MapPin, X } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { images } from "@/lib/image-assets";
 import { projects, type Project } from "@/data/projects";
@@ -225,20 +225,10 @@ function TanzaniaMap({
 function ProjectsPage() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [lightbox, setLightbox] = useState(false);
-  const mapRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const selectedProjects = selected
     ? projects.filter((project) => project.region === selected.region)
     : [];
-
-  const chooseProject = (project: Project, scroll = false) => {
-    setSelected(project);
-    if (scroll)
-      mapRef.current?.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "center",
-      });
-  };
 
   return (
     <>
@@ -278,15 +268,12 @@ function ProjectsPage() {
           </motion.div>
 
           <div className="mt-14 grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(310px,.55fr)]">
-            <div
-              ref={mapRef}
-              className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] shadow-[0_30px_100px_rgba(0,0,0,.45)] backdrop-blur-sm"
-            >
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] shadow-[0_30px_100px_rgba(0,0,0,.45)] backdrop-blur-sm">
               <div className="group relative aspect-[1.1/1] w-full overflow-hidden p-3 md:p-7">
                 <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.025]">
                   <TanzaniaMap
                     active={selected?.region ?? null}
-                    onSelect={(p) => chooseProject(p)}
+                    onSelect={setSelected}
                   />
                 </div>
                 <button
@@ -400,54 +387,10 @@ function ProjectsPage() {
               <div className="mt-6 border-t border-white/10 px-2 pt-6">
                 <p className="text-xs leading-5 text-white/35">
                   <MapPin className="mr-2 inline text-[#f58220]" size={14} />
-                  Select a location below to highlight it on the map.
+                  Select a location on the map to view project details.
                 </p>
               </div>
             </aside>
-          </div>
-
-          <div className="mt-20 flex items-end justify-between gap-6">
-            <div>
-              <span className="eyebrow-light">Portfolio</span>
-              <h2 className="mt-3 text-3xl text-white md:text-4xl">Project Locations</h2>
-            </div>
-            <span className="hidden text-xs uppercase tracking-[.2em] text-white/30 md:block">
-              {projects.length} sites · 6 regions
-            </span>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {projects.map((p, i) => (
-              <motion.button
-                key={p.id}
-                type="button"
-                onClick={() => chooseProject(p, true)}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.045 }}
-                viewport={{ once: true, margin: "-40px" }}
-                className={`group relative min-h-52 overflow-hidden rounded-xl border bg-white/[.035] p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-[#f58220]/70 hover:shadow-[0_18px_50px_rgba(245,130,32,.12)] ${selected?.id === p.id ? "border-[#f58220] shadow-[0_0_35px_rgba(245,130,32,.12)]" : "border-white/10"}`}
-              >
-                <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-[#f58220] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
-                <div className="flex items-center justify-between">
-                  <span
-                    className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-black"
-                    style={{ backgroundColor: colors[p.mineral] }}
-                  >
-                    {p.mineral}
-                  </span>
-                  <ArrowUpRight
-                    size={17}
-                    className="text-white/25 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#f58220]"
-                  />
-                </div>
-                <h3 className="mt-7 text-xl text-white">{p.name}</h3>
-                <p className="mt-2 text-sm text-white/45">{p.region} Region</p>
-                <div className="mt-6 flex translate-y-2 items-center justify-between border-t border-white/10 pt-4 text-xs opacity-70 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <span className="text-white/35">Status</span>
-                  <span className="font-semibold text-white/80">{p.status}</span>
-                </div>
-              </motion.button>
-            ))}
           </div>
         </section>
 
@@ -535,7 +478,7 @@ function ProjectsPage() {
               <TanzaniaMap
                 expanded
                 active={selected?.region ?? null}
-                onSelect={(p) => chooseProject(p)}
+                onSelect={setSelected}
               />
             </motion.div>
           </motion.div>
