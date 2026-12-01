@@ -13,6 +13,9 @@ export interface FleetRig {
   pulldownCapacity: string;
   rotationSpeed: string;
   drillAngle: string;
+  emergencyButton: string;
+  fireExtinguisher: string;
+  remoteControl?: string;
   status: "Available" | "Deployed" | "Maintenance" | "To be confirmed";
   featured: boolean;
   specificationsComplete: boolean;
@@ -56,6 +59,8 @@ const diamondRig = (
   pulldownCapacity: pulldown,
   rotationSpeed: rotation,
   drillAngle: angle,
+  emergencyButton: "Yes",
+  fireExtinguisher: "Yes",
   status: pending,
   featured,
   specificationsComplete: true,
@@ -84,6 +89,8 @@ const incompleteRig = (
   pulldownCapacity: pending,
   rotationSpeed: pending,
   drillAngle: pending,
+  emergencyButton: "Yes",
+  fireExtinguisher: "Yes",
   status: pending,
   featured: false,
   specificationsComplete: false,
@@ -92,18 +99,23 @@ const incompleteRig = (
 });
 
 export const fleetData: FleetRig[] = [
-  diamondRig(
-    "ZQ-2000",
-    "ZQ 2000",
-    "/fleet/zq-2000.webp",
-    "Track Mounted",
-    "2,000 m",
-    "260 HP",
-    "30 tonnes",
-    "15 tonnes",
-    "1,400 RPM",
-    "45°–90°",
-  ),
+  {
+    ...diamondRig(
+      "ZQ-2000",
+      "ZQ 2000",
+      "/fleet/zq-2000.webp",
+      "Track Mounted",
+      "2,000 m",
+      "260 HP",
+      "30 tonnes",
+      "15 tonnes",
+      "1,400 RPM",
+      "45°–90°",
+    ),
+    emergencyButton: "3 buttons",
+    fireExtinguisher: "Automated",
+    remoteControl: "Yes, operates the rig remotely",
+  },
   diamondRig(
     "ZQ-1600-006",
     "ZQ 1600-006",

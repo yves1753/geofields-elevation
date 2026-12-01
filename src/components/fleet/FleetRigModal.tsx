@@ -19,6 +19,9 @@ const fields: [keyof FleetRig, string][] = [
   ["pulldownCapacity", "Pulldown Capacity"],
   ["rotationSpeed", "Rotation Speed"],
   ["drillAngle", "Drill Angle"],
+  ["emergencyButton", "Emergency Button"],
+  ["fireExtinguisher", "Fire Extinguisher"],
+  ["remoteControl", "Remote Control"],
 ];
 
 export function FleetRigModal({ rig, onClose }: { rig: FleetRig | null; onClose: () => void }) {
@@ -38,7 +41,12 @@ export function FleetRigModal({ rig, onClose }: { rig: FleetRig | null; onClose:
               <DialogDescription>{rig.description}</DialogDescription>
             </DialogHeader>
             <dl className="mt-7 border border-border rounded-lg overflow-hidden grid md:grid-cols-2">
-              {fields.map(([key, label]) => (
+              {fields
+                .filter(([key]) => {
+                  const value = rig[key];
+                  return value != null && value !== "";
+                })
+                .map(([key, label]) => (
                 <div
                   key={key}
                   className="p-4 border-b border-border md:odd:border-r last:border-b-0"
