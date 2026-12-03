@@ -66,7 +66,7 @@ export function Navbar() {
       <div className="container-x flex h-24 items-center justify-between xl:grid xl:h-[6.5rem] xl:grid-cols-[230px_minmax(0,1fr)_auto] xl:gap-5">
         <Link
           to="/"
-          className="flex shrink-0 items-center"
+          className="flex shrink-0 items-center -translate-x-2 md:-translate-x-3"
           aria-label="Geofields Tanzania Limited home"
         >
           <Logo
