@@ -234,7 +234,7 @@ function ProjectsPage() {
     <>
       <PageHero
         eyebrow="National Project Portfolio"
-        title="Experience mapped across Tanzania."
+        title="Grounded in Tanzania. Driven by Experience."
         subtitle="Explore the locations, minerals and partnerships behind Geofields' nationwide project experience."
         image={images.heroMine}
         imageAlt="Geofields mining and exploration projects across Tanzania"
