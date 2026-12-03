@@ -28,7 +28,7 @@ export const images = {
   aboutPreview: asset("about-preview", 1920, 1281, [480, 768, 1280, 1920]),
   aboutDrillingCrew: asset("about-drilling-crew", 1920, 1281, [480, 768, 1280, 1920]),
   clients: asset("clients-logos", 1245, 677, [480, 768, 1245]),
-  partners: asset("affiliates-five", 993, 343, [480, 768, 993]),
+  partners: asset("affiliates-five", 1430, 332, [480, 768, 1280, 1430]),
   communityHero: asset(
     "community-hero",
     1200,
